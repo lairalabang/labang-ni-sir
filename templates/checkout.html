@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - L'S Bags</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='checkout.css') }}">
+</head>
+
+<body style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="L'S Bags Logo" class="logo">
+      <h1>L'S Bags</h1>
+    </div>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('about') }}">About</a>
+    </nav>
+  </div>
+
+  <!-- Checkout Container -->
+  <div class="checkout-container">
+    <div class="checkout-card">
+      <h2>Checkout Summary</h2>
+
+      <!-- ORDER SUMMARY SECTION -->
+      <div class="section">
+        <h3>🛍️ Order Summary</h3>
+        <div class="order-info">
+          <p><strong>Product:</strong> {{ request.form['product_name'] }}</p>
+          <p><strong>Price:</strong> ₱{{ request.form['price'] }}</p>
+          <hr>
+          <p class="total"><strong>Total:</strong> ₱{{ request.form['price'] }}</p>
+        </div>
+      </div>
+
+      <!-- SHIPPING INFORMATION SECTION -->
+      <div class="section">
+        <h3>📦 Shipping Information</h3>
+        <div class="shipping-info">
+          <p><strong>Full Name:</strong> {{ request.form['fullname'] }}</p>
+          <p><strong>Address:</strong> {{ request.form['address'] }}</p>
+          <p><strong>Payment Method:</strong>
+            {% if request.form['payment'] == 'gcash' %}
+              GCash
+            {% elif request.form['payment'] == 'cod' %}
+              Cash on Delivery
+            {% else %}
+              Credit/Debit Card
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <!-- THANK YOU SECTION -->
+      <div class="thankyou">
+        <h3>🎉 Thank you for shopping with L’S Bags!</h3>
+        <p>Your order has been placed successfully. Expect a confirmation message shortly.</p>
+        <a href="{{ url_for('shop') }}" class="back-btn">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2025 L'S Bags. All Rights Reserved.</p>
+  </div>
+
+</body>
+</html>

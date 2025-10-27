@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Now - L'S Bags</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='buy.css') }}">
+</head>
+
+<body style="background: url('{{ url_for('static', filename='images/bg.jpg') }}') no-repeat center center fixed; background-size: cover;">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="L'S Bags Logo" class="logo">
+      <h1>L'S Bags</h1>
+    </div>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('about') }}">About</a>
+    </nav>
+  </div>
+
+  <!-- Main Buy Section -->
+  <div class="buy-container">
+    <div class="product-card">
+      <img src="{{ url_for('static', filename=request.args.get('image')) }}" alt="{{ request.args.get('name') }}" class="product-image">
+      <div class="product-details">
+        <h2>{{ request.args.get('name') }}</h2>
+        <p class="price">₱{{ request.args.get('price') }}</p>
+        <p>Experience premium quality and timeless style with our exclusive collection of bags.</p>
+
+        <form action="/checkout" method="POST" class="buy-form">
+          <input type="hidden" name="product_name" value="{{ request.args.get('name') }}">
+          <input type="hidden" name="price" value="{{ request.args.get('price') }}">
+
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+          <label for="address">Shipping Address:</label>
+          <textarea id="address" name="address" placeholder="Enter your complete address" required></textarea>
+
+          <label for="payment">Payment Method:</label>
+          <select id="payment" name="payment" required>
+            <option value="">Select Payment</option>
+            <option value="gcash">GCash</option>
+            <option value="cod">Cash on Delivery</option>
+            <option value="card">Credit/Debit Card</option>
+          </select>
+
+          <button type="submit" class="confirm-btn">Confirm Purchase</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2025 L'S Bags. All Rights Reserved.</p>
+  </div>
+
+</body>
+</html>

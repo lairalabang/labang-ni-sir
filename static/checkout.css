@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.navbar h1 {
+  font-size: 22px;
+  color: #444;
+  font-weight: 600;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: #444;
+  margin: 0 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #e76f51;
+}
+
+/* CHECKOUT CONTAINER */
+.checkout-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 20px;
+}
+
+.checkout-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  padding: 40px;
+  max-width: 750px;
+  width: 100%;
+  color: #333;
+}
+
+.checkout-card h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #e76f51;
+  font-size: 28px;
+}
+
+/* SECTIONS */
+.section {
+  margin-bottom: 30px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 15px;
+  padding: 20px 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section h3 {
+  color: #444;
+  margin-bottom: 15px;
+  border-left: 5px solid #e76f51;
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+.order-info p,
+.shipping-info p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 10px 0;
+}
+
+.total {
+  font-size: 18px;
+  color: #e76f51;
+  font-weight: 600;
+}
+
+/* THANK YOU */
+.thankyou {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.thankyou h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.thankyou p {
+  color: #555;
+  font-size: 15px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: #e76f51;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #d65a3c;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  margin-top: 60px;
+  font-size: 14px;
+  color: #555;
+}
+
